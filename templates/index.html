@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GUJJU CYBERX | Phishing URL Detector</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #080d18;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 25px 8%;
+            border-bottom: 1px solid #1e293b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: var(--meter-color);
+            letter-spacing: 2px;
+        }
+
+        header span {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 80px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            color: #00e5a0;
+            border: 1px solid #087f5b;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        h1 span {
+            color: #00e5a0;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .scanner {
+            background: #111827;
+            padding: 30px;
+            border: 1px solid #263449;
+            border-radius: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 17px;
+            background: #080d18;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: white;
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: #00c98d;
+            color: #06130f;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #00e5a0;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            background: #111827;
+            border: 1px solid #263449;
+            border-radius: 12px;
+            text-align: left;
+        }
+
+        .result h2 {
+            margin-bottom: 15px;
+        }
+
+        .score {
+            font-size: 35px;
+            color: #00e5a0;
+            margin: 15px 0;
+        }
+
+        .status {
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .indicators {
+            margin-top: 20px;
+            line-height: 2;
+            color: #fbbf24;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            padding: 30px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 30px;
+            }
+
+            .container {
+                margin: 40px auto;
+            }
+        }
+    
+.risk-meter {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto;
+    background: conic-gradient(
+        var(--meter-color) calc(var(--score) * 1%),
+        #263449 0
+    );
+}
+
+.risk-meter-inner {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    background: #111827;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.risk-meter-inner strong {
+    font-size: 30px;
+    color: #00e5a0;
+}
+
+.risk-meter-inner span {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+</style>
+
+<style>
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.stat-card {
+    background: #172235;
+    border: 1px solid #263449;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.stat-card h3 {
+    color: #94a3b8;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.stat-card p {
+    color: #00e5a0;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 10px 0 0;
+}
+
+@media (max-width: 600px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+\n</head>
+
+<body>
+
+<header>
+    <h2>GUJJU CYBERX</h2>
+    <span>CYBER SECURITY TOOL</span>
+</header>
+
+<div style="text-align: center; margin-top: 20px;">
+    <a href="/history" style="
+        display: inline-block;
+        padding: 12px 24px;
+        background: #00e5a0;
+        color: #080d18;
+        text-decoration: none;
+        font-weight: bold;
+        border-radius: 8px;
+    ">VIEW SCAN HISTORY</a>
+</div>
+
+<div class="container">
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>TOTAL SCANS</h3>
+            <p>{{ stats.total }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>SUSPICIOUS</h3>
+            <p>{{ stats.suspicious }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>HIGH RISK</h3>
+            <p>{{ stats.high }}</p>
+        </div>
+    </div>
+
+    <div class="badge">● URL SECURITY SCANNER</div>
+
+    <h1>Phishing URL <span>Detector</span></h1>
+
+    <p class="subtitle">
+        Analyze suspicious URLs and identify potential phishing indicators.
+        Stay alert. Stay protected.
+    </p>
+
+    <div class="scanner">
+
+        <form method="POST">
+            <input
+                type="text"
+                name="url"
+                placeholder="https://example.com"
+                value="{{ url }}"
+                required
+            >
+
+            <button type="submit">ANALYZE URL</button>
+        </form>
+
+    </div>
+
+    {% if result %}
+
+    <div class="result">
+
+        <h2>Scan Results</h2>
+
+        <div class="risk-meter"
+             style="--score: {{ result.score }}; --meter-color: {% if result.score >= 60 %}#ff4d4d{% elif result.score >= 30 %}#ffc107{% else %}#00e5a0{% endif %};">
+            <div class="risk-meter-inner">
+                <strong>{{ result.score }}</strong>
+                <span>RISK SCORE</span>
+            </div>
+        </div>
+
+        <div class="score">
+            {{ result.score }}/100
+        </div>
+
+        <div class="status">
+            Status: {{ result.status }}
+        </div>
+
+        <h3>Detected Indicators</h3>
+
+        <div class="indicators">
+
+            {% if result.indicators %}
+                {% for item in result.indicators %}
+                    <div>⚠ {{ item }}</div>
+                {% endfor %}
+            {% else %}
+                <div>No suspicious indicators detected.</div>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<footer>
+    © 2026 GUJJU CYBERX | Educational Security Tool
+    <br><br>
+    This tool uses heuristic checks. LOW RISK does not guarantee a URL is safe.
+</footer>
+
+</body>
+</html>

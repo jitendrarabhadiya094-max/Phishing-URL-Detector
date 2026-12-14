@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan History | GUJJU CYBERX</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #0b1120;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #00e5a0;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #172b45;
+            padding: 25px;
+            border-radius: 15px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+
+        th {
+            color: #00e5a0;
+        }
+
+        .low {
+            color: #00e5a0;
+        }
+
+        .suspicious {
+            color: #ffc107;
+        }
+
+        .high {
+            color: #ff4d4d;
+        }
+
+        .empty {
+            text-align: center;
+            color: #94a3b8;
+            padding: 30px;
+        }
+
+        a {
+            color: #00e5a0;
+            text-decoration: none;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>GUJJU CYBERX</h1>
+    <p class="subtitle">PHISHING URL DETECTOR - SCAN HISTORY</p>
+
+    <a class="back" href="/">← Back to Scanner</a>
+
+    <div class="card">
+        <h2>Previous Scan Records</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Date & Time</th>
+                    <th>URL</th>
+                    <th>Risk Score</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for report in reports %}
+                <tr>
+                    <td>{{ report.timestamp }}</td>
+                    <td>{{ report.url }}</td>
+                    <td>{{ report.risk_score }}/100</td>
+                    <td class="{% if report.status == 'HIGH RISK' %}high{% elif report.status == 'SUSPICIOUS' %}suspicious{% else %}low{% endif %}">
+                        {{ report.status }}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="empty">No scan history found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+</body>
+</html>
